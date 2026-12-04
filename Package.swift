@@ -11,10 +11,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Sector", targets: ["Sector"]),
-
-        .library(name: "Sector Foundation Integration", targets: ["Sector Foundation Integration"]),
-        .library(name: "Sector Test Support", targets: ["Sector Test Support"]),
+        .library(name: "Sector", targets: ["Sector"])
     ],
     traits: [
         .trait(name: "Cyclic", description: "Cyclic integration"),
@@ -24,49 +21,23 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/cyclic", branch: "main"),
         .package(url: "https://github.com/rule-codes/orthant", branch: "main"),
-
     ],
     targets: [
         .target(
             name: "Sector",
             dependencies: [
-                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Cyclic"])),
-                .product(name: "Cyclic", package: "cyclic", condition: .when(traits: ["Cyclic"])),
-                .product(name: "Orthant", package: "orthant", condition: .when(traits: ["Orthant"])),
-
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Cyclic", package: "cyclic"),
+                .product(name: "Orthant", package: "orthant"),
             ],
             path: "Sources/Sector"
-        ),
-
-        .target(
-            name: "Sector Foundation Integration",
-            dependencies: [
-                .target(name: "Sector")
-            ],
-            path: "Sources/Sector Foundation Integration"
-        ),
-        .target(
-            name: "Sector Test Support",
-            dependencies: [
-                .target(name: "Sector")
-            ],
-            path: "Tests/Support"
         ),
         .testTarget(
             name: "Sector Tests",
             dependencies: [
-                .target(name: "Sector"),
-                .target(name: "Sector Test Support"),
+                .target(name: "Sector")
             ],
             path: "Tests/Sector Tests"
-        ),
-        .testTarget(
-            name: "Sector Orthant Tests",
-            dependencies: [
-                .target(name: "Sector"),
-                .product(name: "Orthant", package: "orthant", condition: .when(traits: ["Orthant"])),
-            ],
-            path: "Tests/Sector Orthant Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

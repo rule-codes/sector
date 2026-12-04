@@ -79,6 +79,10 @@ extension Sector.Octant {
     extension Sector.Octant: Swift::Codable {}
 #endif
 
+extension Sector::Sector.Octant: Swift::Comparable {}
+
+extension Sector::Sector.Octant: Swift::Hashable {}
+
 #if Orthant
     public import Orthant
 

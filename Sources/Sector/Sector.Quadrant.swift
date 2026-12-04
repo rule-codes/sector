@@ -63,6 +63,10 @@ extension Sector.Quadrant {
     extension Sector.Quadrant: Swift::Codable {}
 #endif
 
+extension Sector::Sector.Quadrant: Swift::Comparable {}
+
+extension Sector::Sector.Quadrant: Swift::Hashable {}
+
 #if Cyclic
     public import Cyclic
     public import Ordinal
