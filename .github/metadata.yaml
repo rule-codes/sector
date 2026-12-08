@@ -1,9 +1,0 @@
-description: "Plane quadrants and space octants for Swift — the Quadrant and Octant subdivisions of signed space."
-topics:
-  - primitives
-  - sector
-  - geometry
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
