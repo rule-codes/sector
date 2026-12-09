@@ -1,6 +1,6 @@
 # sector
 
-Use this package when you need to name one of the four regions of the plane or eight regions of space cut out by the coordinate axes, as a closed enumeration you can switch over, order and store. Start from `Sector.Quadrant` (2D) or `Sector.Octant` (3D). When the dimension is a parameter rather than fixed at 2 or 3, use `Orthant<N>` from swift-orthant instead; the `Orthant` trait converts between the two, and the `Cyclic` trait views a quadrant as an element of `Cyclic.Group.Static<4>`.
+Use this package when you need to name one of the four regions of the plane or eight regions of space cut out by the coordinate axes, as a closed enumeration you can switch over, order and store. Start from `Sector.Quadrant` (2D) or `Sector.Octant` (3D). When the dimension is a parameter rather than fixed at 2 or 3, use `Orthant<N>` from orthant instead; the `Orthant` trait converts between the two, and the `Cyclic` trait views a quadrant as an element of `Cyclic.Group.Static<4>`.
 
 ## Laws
 
