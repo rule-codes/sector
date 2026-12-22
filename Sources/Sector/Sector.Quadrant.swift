@@ -25,40 +25,6 @@ extension Sector.Quadrant {
     }
 }
 
-extension Sector.Quadrant {
-    @usableFromInline
-    var _rank: Int {
-        switch self {
-        case .I: 0
-        case .II: 1
-        case .III: 2
-        case .IV: 3
-        }
-    }
-
-    @inlinable public static func == (lhs: Sector.Quadrant, rhs: Sector.Quadrant) -> Bool {
-        lhs._rank == rhs._rank
-    }
-
-    @inlinable public static func < (lhs: Sector.Quadrant, rhs: Sector.Quadrant) -> Bool {
-        lhs._rank < rhs._rank
-    }
-
-    @inlinable public static func <= (lhs: Sector.Quadrant, rhs: Sector.Quadrant) -> Bool {
-        lhs._rank <= rhs._rank
-    }
-
-    @inlinable public static func > (lhs: Sector.Quadrant, rhs: Sector.Quadrant) -> Bool {
-        lhs._rank > rhs._rank
-    }
-
-    @inlinable public static func >= (lhs: Sector.Quadrant, rhs: Sector.Quadrant) -> Bool {
-        lhs._rank >= rhs._rank
-    }
-
-    @inlinable public func hash(into hasher: inout Hasher) { hasher.combine(_rank) }
-}
-
 #if !hasFeature(Embedded)
     extension Sector.Quadrant: Swift::Codable {}
 #endif

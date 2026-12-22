@@ -37,44 +37,6 @@ extension Sector.Octant {
     }
 }
 
-extension Sector.Octant {
-    @usableFromInline
-    var _rank: Int {
-        switch self {
-        case .ppp: 0
-        case .ppn: 1
-        case .pnp: 2
-        case .pnn: 3
-        case .npp: 4
-        case .npn: 5
-        case .nnp: 6
-        case .nnn: 7
-        }
-    }
-
-    @inlinable public static func == (lhs: Sector.Octant, rhs: Sector.Octant) -> Bool {
-        lhs._rank == rhs._rank
-    }
-
-    @inlinable public static func < (lhs: Sector.Octant, rhs: Sector.Octant) -> Bool {
-        lhs._rank < rhs._rank
-    }
-
-    @inlinable public static func <= (lhs: Sector.Octant, rhs: Sector.Octant) -> Bool {
-        lhs._rank <= rhs._rank
-    }
-
-    @inlinable public static func > (lhs: Sector.Octant, rhs: Sector.Octant) -> Bool {
-        lhs._rank > rhs._rank
-    }
-
-    @inlinable public static func >= (lhs: Sector.Octant, rhs: Sector.Octant) -> Bool {
-        lhs._rank >= rhs._rank
-    }
-
-    @inlinable public func hash(into hasher: inout Hasher) { hasher.combine(_rank) }
-}
-
 #if !hasFeature(Embedded)
     extension Sector.Octant: Swift::Codable {}
 #endif
